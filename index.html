@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fifth Domain Tech Services | Cybersecurity &amp; HIPAA Compliance Consulting</title>
+  <meta name="description" content="Fifth Domain Tech Services delivers cybersecurity consulting and HIPAA compliance solutions for small medical and dental practices — incident response, vulnerability management, and HealthSec compliance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0B1F3A;
+      --teal:   #0D7C8F;
+      --teal-lt:#12A5BC;
+      --gold:   #F5A623;
+      --white:  #FFFFFF;
+      --gray-50:#F7F9FC;
+      --gray-100:#EEF2F7;
+      --gray-400:#94A3B8;
+      --gray-600:#475569;
+      --gray-800:#1E293B;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(11,31,58,.10);
+      --shadow-lg: 0 12px 40px rgba(11,31,58,.16);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11,31,58,.96);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo svg { width: 22px; height: 22px; }
+    .nav-name { color: var(--white); font-weight: 700; font-size: 1rem; letter-spacing: -.3px; }
+    .nav-name span { color: var(--teal-lt); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: rgba(255,255,255,.72); text-decoration: none;
+      font-size: .88rem; font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--teal); color: var(--white) !important;
+      padding: 8px 20px; border-radius: 8px; font-weight: 600 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-lt) !important; }
+
+    /* ── DROPDOWN ── */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a {
+      display: flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .nav-dropdown > a::after { content: '▾'; font-size: .65rem; opacity: .6; transition: transform .2s; }
+    .nav-dropdown:hover > a::after { transform: rotate(-180deg); }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+      background: var(--navy); border: 1px solid rgba(255,255,255,.10);
+      border-radius: 16px; padding: 8px; min-width: 540px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+      opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(-8px);
+      transition: opacity .2s, transform .2s;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-col {
+      background: rgba(255,255,255,.04); border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .dropdown-col-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--teal-lt);
+      padding: 0 6px; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .dropdown-col-label span { font-size: 1rem; }
+    .dropdown-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: 8px;
+      text-decoration: none; transition: background .15s;
+    }
+    .dropdown-item:hover { background: rgba(255,255,255,.07); }
+    .di-icon {
+      width: 32px; height: 32px; border-radius: 7px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: .9rem;
+    }
+    .di-cyber { background: rgba(245,166,35,.18); }
+    .di-compliance { background: rgba(13,124,143,.25); }
+    .di-text h5 { color: var(--white); font-size: .82rem; font-weight: 600; }
+    .di-text p  { color: rgba(255,255,255,.45); font-size: .73rem; margin-top: 1px; }
+
+    /* ── SERVICES TABS ── */
+    .svc-tabs-wrapper { max-width: 1200px; margin: 0 auto; }
+    .svc-tabs {
+      display: flex; gap: 0; background: var(--gray-100);
+      border-radius: 14px; padding: 5px; margin-bottom: 48px;
+      width: fit-content;
+    }
+    .svc-tab {
+      padding: 11px 28px; border-radius: 10px; border: none;
+      font-family: inherit; font-size: .88rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, color .2s, box-shadow .2s;
+      color: var(--gray-600); background: transparent;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .svc-tab.active {
+      background: var(--white); color: var(--navy);
+      box-shadow: 0 2px 12px rgba(11,31,58,.12);
+    }
+    .svc-tab-icon { font-size: 1rem; }
+    .svc-panel { display: none; }
+    .svc-panel.active { display: block; }
+    .svc-panel-header {
+      display: flex; align-items: flex-start; gap: 20px;
+      background: linear-gradient(135deg, var(--navy), #103550);
+      border-radius: 16px; padding: 32px 36px; margin-bottom: 32px;
+    }
+    .sph-icon {
+      width: 56px; height: 56px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+      background: rgba(255,255,255,.1);
+    }
+    .sph-text h3 { color: var(--white); font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .sph-text p  { color: rgba(255,255,255,.6); font-size: .9rem; line-height: 1.6; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0D2B47 60%, #103550 100%);
+      min-height: 92vh; display: flex; align-items: center;
+      padding: 80px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(13,124,143,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(13,124,143,.25); border: 1px solid rgba(13,124,143,.4);
+      color: var(--teal-lt); padding: 6px 14px; border-radius: 100px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-badge::before { content: '●'; font-size: .5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800;
+      color: var(--white); line-height: 1.15; letter-spacing: -.5px;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: normal; color: var(--teal-lt); }
+    .hero-sub {
+      color: rgba(255,255,255,.70); font-size: 1.08rem; max-width: 500px;
+      margin-bottom: 36px; line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+      color: var(--white); padding: 14px 28px; border-radius: 10px;
+      font-weight: 700; font-size: .95rem; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(13,124,143,.4);
+      transition: transform .2s, box-shadow .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(13,124,143,.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.28); color: var(--white);
+      padding: 12px 26px; border-radius: 10px; font-weight: 600;
+      font-size: .95rem; text-decoration: none; transition: border-color .2s, background .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.06); }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 44px; padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .stat-val { font-size: 1.8rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .stat-lbl { font-size: .78rem; color: rgba(255,255,255,.5); margin-top: 4px; font-weight: 500; }
+
+    /* hero visual */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .card-float {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px;
+      transition: transform .3s;
+    }
+    .card-float:hover { transform: translateX(-4px); }
+    .card-icon {
+      width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .icon-blue  { background: rgba(13,124,143,.30); }
+    .icon-gold  { background: rgba(245,166,35,.20); }
+    .icon-green { background: rgba(34,197,94,.20); }
+    .icon-red   { background: rgba(239,68,68,.20); }
+    .card-text h4 { color: var(--white); font-size: .9rem; font-weight: 600; }
+    .card-text p  { color: rgba(255,255,255,.5); font-size: .78rem; margin-top: 2px; }
+    .badge-ok {
+      margin-left: auto; background: rgba(34,197,94,.2);
+      color: #4ADE80; font-size: .7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 100px; white-space: nowrap;
+    }
+    .badge-warn {
+      margin-left: auto; background: rgba(245,166,35,.2);
+      color: var(--gold); font-size: .7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 100px; white-space: nowrap;
+    }
+
+    /* ── TRUSTED BY ── */
+    .trust-bar {
+      background: var(--gray-50); padding: 28px 5%;
+      text-align: center; border-bottom: 1px solid var(--gray-100);
+    }
+    .trust-bar p { font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-400); font-weight: 600; margin-bottom: 20px; }
+    .trust-logos { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+    .trust-tag {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--gray-600); font-weight: 600; font-size: .85rem;
+    }
+    .trust-icon { font-size: 1.2rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+    .section-tag {
+      display: inline-block; background: rgba(13,124,143,.10); color: var(--teal);
+      font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px; margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800;
+      color: var(--navy); line-height: 1.2; letter-spacing: -.4px;
+    }
+    .section-header p { color: var(--gray-600); margin-top: 14px; font-size: 1.02rem; }
+
+    /* ── SERVICES ── */
+    .services-bg { background: var(--gray-50); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 32px 28px; box-shadow: var(--shadow);
+      border: 1px solid var(--gray-100);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .svc-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .service-card p  { font-size: .88rem; color: var(--gray-600); line-height: 1.65; }
+    .svc-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 18px; color: var(--teal); font-size: .84rem; font-weight: 600;
+      text-decoration: none; transition: gap .2s;
+    }
+    .svc-link:hover { gap: 10px; }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .why-img {
+      background: linear-gradient(135deg, var(--navy), #103550);
+      border-radius: 20px; padding: 48px 36px;
+      box-shadow: var(--shadow-lg);
+    }
+    .compliance-bar { margin-bottom: 18px; }
+    .cb-label {
+      display: flex; justify-content: space-between;
+      font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.7);
+      margin-bottom: 6px;
+    }
+    .cb-track {
+      height: 8px; background: rgba(255,255,255,.1);
+      border-radius: 100px; overflow: hidden;
+    }
+    .cb-fill {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+      animation: growbar 1.4s ease forwards;
+      transform-origin: left; transform: scaleX(0);
+    }
+    @keyframes growbar { to { transform: scaleX(1); } }
+    .why-points { display: flex; flex-direction: column; gap: 26px; }
+    .why-point { display: flex; gap: 18px; align-items: flex-start; }
+    .wp-num {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+      color: var(--white); font-weight: 800; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wp-text h4 { font-size: .95rem; font-weight: 700; color: var(--navy); }
+    .wp-text p  { font-size: .86rem; color: var(--gray-600); margin-top: 4px; line-height: 1.6; }
+
+    /* ── PROCESS ── */
+    .process-bg { background: var(--gray-50); }
+    .process-steps {
+      display: flex; gap: 0; max-width: 1100px; margin: 0 auto;
+      position: relative;
+    }
+    .process-steps::before {
+      content: ''; position: absolute; top: 28px; left: calc(10% + 28px);
+      right: calc(10% + 28px); height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+    }
+    .step {
+      flex: 1; text-align: center; padding: 0 16px; position: relative;
+    }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+      color: var(--white); font-weight: 800; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 6px var(--gray-50), 0 6px 18px rgba(13,124,143,.3);
+      position: relative; z-index: 1;
+    }
+    .step h4 { font-size: .92rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step p  { font-size: .82rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* ── PENALTY BANNER ── */
+    .penalty-banner {
+      background: linear-gradient(135deg, var(--navy), #103550);
+      margin: 0 5%; border-radius: 20px;
+      padding: 52px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 40px; flex-wrap: wrap;
+      box-shadow: var(--shadow-lg);
+    }
+    .pb-text h3 { font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+    .pb-text p  { color: rgba(255,255,255,.65); font-size: .95rem; max-width: 520px; }
+    .pb-stats { display: flex; gap: 36px; flex-shrink: 0; }
+    .pb-stat { text-align: center; }
+    .pb-val { font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .pb-lbl { font-size: .75rem; color: rgba(255,255,255,.5); margin-top: 4px; font-weight: 500; }
+
+    /* ── CONTACT ── */
+    .contact-wrapper { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+    .contact-info h2 { text-align: left; }
+    .contact-info p { color: var(--gray-600); margin-top: 14px; margin-bottom: 36px; line-height: 1.7; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 22px; }
+    .ci-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(13,124,143,.1);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .ci-text h5 { font-size: .88rem; font-weight: 700; color: var(--navy); }
+    .ci-text p  { font-size: .84rem; color: var(--gray-600); margin-top: 2px; }
+
+    .contact-form {
+      background: var(--white); border-radius: 18px;
+      padding: 40px; box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gray-100);
+    }
+    .contact-form h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: .8rem; font-weight: 600;
+      color: var(--gray-600); margin-bottom: 6px; letter-spacing: .2px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 14px; border-radius: 9px;
+      border: 1.5px solid var(--gray-100); background: var(--gray-50);
+      font-family: inherit; font-size: .9rem; color: var(--gray-800);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,124,143,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%; padding: 14px; border: none; border-radius: 10px; cursor: pointer;
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+      color: var(--white); font-family: inherit; font-weight: 700; font-size: .97rem;
+      box-shadow: 0 6px 20px rgba(13,124,143,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(13,124,143,.45); }
+    .form-note { font-size: .75rem; color: var(--gray-400); text-align: center; margin-top: 12px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.55);
+      padding: 52px 5% 28px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand p { font-size: .86rem; line-height: 1.7; margin-top: 14px; max-width: 280px; }
+    .footer-col h5 { color: var(--white); font-size: .85rem; font-weight: 700; margin-bottom: 14px; letter-spacing: .3px; }
+    .footer-col a {
+      display: block; color: rgba(255,255,255,.5); text-decoration: none;
+      font-size: .84rem; margin-bottom: 8px; transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--teal-lt); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08); padding-top: 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: .8rem; }
+    .footer-badges { display: flex; gap: 10px; }
+    .fbadge {
+      border: 1px solid rgba(255,255,255,.15); border-radius: 6px;
+      padding: 4px 10px; font-size: .7rem; color: rgba(255,255,255,.4);
+      font-weight: 600; letter-spacing: .3px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid, .why-grid, .contact-wrapper, .footer-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { flex-direction: column; gap: 28px; }
+      .process-steps::before { display: none; }
+      .penalty-banner { flex-direction: column; text-align: center; margin: 0; border-radius: 0; }
+      .pb-stats { justify-content: center; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .services-grid, .form-row { grid-template-columns: 1fr; }
+      section { padding: 60px 5%; }
+      .hero { padding: 60px 5%; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </div>
+    <span class="nav-name">Fifth Domain <span>Tech Services</span></span>
+  </a>
+  <div class="nav-links">
+    <div class="nav-dropdown">
+      <a href="#services">Services</a>
+      <div class="dropdown-menu">
+        <div class="dropdown-col">
+          <div class="dropdown-col-label"><span>🔐</span> Cyber Security Consulting</div>
+          <a href="#cyber" class="dropdown-item">
+            <div class="di-icon di-cyber">🚨</div>
+            <div class="di-text"><h5>Incident Response</h5><p>Rapid containment &amp; recovery</p></div>
+          </a>
+          <a href="#cyber" class="dropdown-item">
+            <div class="di-icon di-cyber">🔎</div>
+            <div class="di-text"><h5>Vulnerability Management</h5><p>Identify &amp; remediate weaknesses</p></div>
+          </a>
+          <a href="#cyber" class="dropdown-item">
+            <div class="di-icon di-cyber">🛠️</div>
+            <div class="di-text"><h5>Cyber Projects</h5><p>Security architecture &amp; strategy</p></div>
+          </a>
+        </div>
+        <div class="dropdown-col">
+          <div class="dropdown-col-label"><span>🛡️</span> Compliance</div>
+          <a href="#compliance" class="dropdown-item">
+            <div class="di-icon di-compliance">🏥</div>
+            <div class="di-text"><h5>HealthSec — HIPAA</h5><p>Full HIPAA security compliance</p></div>
+          </a>
+          <a href="#compliance" class="dropdown-item">
+            <div class="di-icon di-compliance">📋</div>
+            <div class="di-text"><h5>Risk Assessments</h5><p>HIPAA-required risk analysis</p></div>
+          </a>
+          <a href="#compliance" class="dropdown-item">
+            <div class="di-icon di-compliance">📄</div>
+            <div class="di-text"><h5>Policies &amp; Training</h5><p>Docs, BAAs &amp; staff training</p></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <a href="#why-us">Why Us</a>
+    <a href="#process">Our Process</a>
+    <a href="#contact" class="nav-cta">Get a Free Assessment</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">Cybersecurity &amp; HIPAA Compliance</div>
+      <h1>Secure Your Practice.<br/><em>Cyber Defense &amp;<br/>HIPAA Compliance</em> — Simplified.</h1>
+      <p class="hero-sub">Fifth Domain Tech Services delivers cybersecurity consulting and HIPAA compliance solutions built for small medical and dental practices — from incident response to full HealthSec compliance.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule a Free Assessment</a>
+        <a href="#services" class="btn-outline">View Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">$1.9M</div>
+          <div class="stat-lbl">Avg. HIPAA Breach Fine</div>
+        </div>
+        <div>
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">Client Satisfaction Rate</div>
+        </div>
+        <div>
+          <div class="stat-val">72 hrs</div>
+          <div class="stat-lbl">Breach Notification Window</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-float">
+        <div class="card-icon icon-blue">🛡️</div>
+        <div class="card-text">
+          <h4>Security Risk Assessment</h4>
+          <p>Annual assessment completed</p>
+        </div>
+        <div class="badge-ok">✓ Complete</div>
+      </div>
+      <div class="card-float">
+        <div class="card-icon icon-green">📋</div>
+        <div class="card-text">
+          <h4>Policies &amp; Procedures</h4>
+          <p>Documentation up to date</p>
+        </div>
+        <div class="badge-ok">✓ Current</div>
+      </div>
+      <div class="card-float">
+        <div class="card-icon icon-gold">🎓</div>
+        <div class="card-text">
+          <h4>Staff HIPAA Training</h4>
+          <p>12/14 staff certified</p>
+        </div>
+        <div class="badge-warn">⚡ In Progress</div>
+      </div>
+      <div class="card-float">
+        <div class="card-icon icon-blue">🤝</div>
+        <div class="card-text">
+          <h4>Business Associate Agreements</h4>
+          <p>All vendors covered</p>
+        </div>
+        <div class="badge-ok">✓ Signed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUSTED BY ── -->
+<div class="trust-bar">
+  <p>Trusted by practices across</p>
+  <div class="trust-logos">
+    <span class="trust-tag"><span class="trust-icon">🦷</span> Dental Clinics</span>
+    <span class="trust-tag"><span class="trust-icon">🏥</span> Family Medicine</span>
+    <span class="trust-tag"><span class="trust-icon">👁️</span> Optometry Offices</span>
+    <span class="trust-tag"><span class="trust-icon">🧠</span> Mental Health Practices</span>
+    <span class="trust-tag"><span class="trust-icon">👶</span> Pediatric Offices</span>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="services-bg" id="services">
+  <div class="section-header">
+    <div class="section-tag">Our Services</div>
+    <h2>Two Pillars of Protection for Your Practice</h2>
+    <p>From cyber threat response to full HIPAA compliance, Fifth Domain Tech Services covers the security and regulatory needs of small medical and dental practices.</p>
+  </div>
+
+  <div class="svc-tabs-wrapper">
+    <!-- Tab Controls -->
+    <div class="svc-tabs">
+      <button class="svc-tab active" onclick="switchTab('cyber', this)">
+        <span class="svc-tab-icon">🔐</span> Cyber Security Consulting
+      </button>
+      <button class="svc-tab" onclick="switchTab('compliance', this)">
+        <span class="svc-tab-icon">🛡️</span> Compliance — HealthSec
+      </button>
+    </div>
+
+    <!-- ── PANEL: Cyber Security ── -->
+    <div class="svc-panel active" id="panel-cyber">
+      <div class="sph-panel-header" style="display:flex;align-items:flex-start;gap:20px;background:linear-gradient(135deg,#0B1F3A,#103550);border-radius:16px;padding:32px 36px;margin-bottom:32px;" id="cyber">
+        <div style="width:56px;height:56px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:rgba(245,166,35,.18);">🔐</div>
+        <div>
+          <h3 style="color:#fff;font-size:1.3rem;font-weight:800;margin-bottom:6px;">Cyber Security Consulting</h3>
+          <p style="color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.6;max-width:640px;">Healthcare practices are high-value targets for cybercriminals. We provide hands-on cybersecurity services to detect, respond to, and prevent threats — keeping your patients' data and your practice safe.</p>
+        </div>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="svc-icon" style="background:linear-gradient(135deg,#c0392b,#e74c3c);">🚨</div>
+          <h3>Incident Response</h3>
+          <p>When a cyber incident strikes, every minute counts. We provide rapid triage, containment, forensic investigation, and recovery support to minimize damage and get your practice back online fast.</p>
+          <ul style="margin-top:12px;padding-left:18px;font-size:.82rem;color:var(--gray-600);line-height:1.8;">
+            <li>24/7 incident triage &amp; escalation</li>
+            <li>Forensic analysis &amp; root cause identification</li>
+            <li>Regulatory breach notification support</li>
+            <li>Post-incident lessons-learned review</li>
+          </ul>
+          <a href="#contact" class="svc-link">Get IR support →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon" style="background:linear-gradient(135deg,#d35400,#e67e22);">🔎</div>
+          <h3>Vulnerability Management</h3>
+          <p>We continuously identify, prioritize, and track security weaknesses across your systems — EHRs, workstations, networks, and third-party tools — before attackers can exploit them.</p>
+          <ul style="margin-top:12px;padding-left:18px;font-size:.82rem;color:var(--gray-600);line-height:1.8;">
+            <li>Network &amp; endpoint vulnerability scanning</li>
+            <li>Risk-ranked remediation roadmaps</li>
+            <li>Patch management advisory</li>
+            <li>Periodic re-assessment &amp; trending</li>
+          </ul>
+          <a href="#contact" class="svc-link">Start a vulnerability scan →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon" style="background:linear-gradient(135deg,#6c3483,#8e44ad);">🛠️</div>
+          <h3>Cyber Projects</h3>
+          <p>Beyond day-to-day operations, we design and deliver strategic security projects — from building a security program from scratch to implementing specific controls your practice needs.</p>
+          <ul style="margin-top:12px;padding-left:18px;font-size:.82rem;color:var(--gray-600);line-height:1.8;">
+            <li>Security architecture design</li>
+            <li>Zero-trust access implementation</li>
+            <li>Email security &amp; phishing defense</li>
+            <li>Security awareness program buildout</li>
+          </ul>
+          <a href="#contact" class="svc-link">Discuss a project →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PANEL: Compliance ── -->
+    <div class="svc-panel" id="panel-compliance">
+      <div style="display:flex;align-items:flex-start;gap:20px;background:linear-gradient(135deg,#0B1F3A,#103550);border-radius:16px;padding:32px 36px;margin-bottom:32px;" id="compliance">
+        <div style="width:56px;height:56px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:rgba(13,124,143,.3);">🛡️</div>
+        <div>
+          <h3 style="color:#fff;font-size:1.3rem;font-weight:800;margin-bottom:6px;">HealthSec — HIPAA Security Compliance</h3>
+          <p style="color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.6;max-width:640px;">Our HealthSec program is a comprehensive HIPAA compliance solution purpose-built for small medical and dental practices. We manage the entire compliance lifecycle so you can focus on patient care.</p>
+        </div>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="svc-icon">🔍</div>
+          <h3>Security Risk Assessment</h3>
+          <p>We conduct thorough HIPAA-required risk analyses to identify vulnerabilities in how your practice handles protected health information (PHI) — before regulators do.</p>
+          <a href="#contact" class="svc-link">Learn more →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon">📄</div>
+          <h3>Policies &amp; Procedures Development</h3>
+          <p>We draft and maintain your HIPAA-compliant documentation — Privacy, Security, and Breach Notification policies tailored to how your practice actually operates.</p>
+          <a href="#contact" class="svc-link">Learn more →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon">🎓</div>
+          <h3>Staff Training Programs</h3>
+          <p>Interactive, plain-language HIPAA training designed for busy healthcare teams. Covers Privacy, Security, and real-world scenarios your staff actually encounters.</p>
+          <a href="#contact" class="svc-link">Learn more →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon">🚨</div>
+          <h3>Breach Response &amp; Notification</h3>
+          <p>If a breach occurs, timing is everything. We guide you through the 72-hour notification window, help assess scope, and manage reporting to HHS OCR and affected patients.</p>
+          <a href="#contact" class="svc-link">Learn more →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon">🤝</div>
+          <h3>Business Associate Agreements</h3>
+          <p>We review, draft, and manage BAAs with every vendor who touches your PHI — from billing companies to EHR vendors and cloud storage providers.</p>
+          <a href="#contact" class="svc-link">Learn more →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-icon">📊</div>
+          <h3>Ongoing Compliance Monitoring</h3>
+          <p>HIPAA isn't a one-time checkbox. Our HealthSec monitoring plans keep your practice audit-ready year-round with periodic reviews, updates, and dedicated support.</p>
+          <a href="#contact" class="svc-link">Learn more →</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PENALTY BANNER ── -->
+<div style="padding: 0 0 80px;">
+  <div class="penalty-banner">
+    <div class="pb-text">
+      <h3>Non-Compliance Is More Costly Than You Think</h3>
+      <p>HIPAA violations can result in fines from $100 to $50,000 per violation — with annual caps up to $1.9 million. Small practices are increasingly targeted because they're seen as easy targets. Don't wait for an audit.</p>
+      <a href="#contact" class="btn-primary" style="margin-top: 24px; display: inline-block;">Get a Free Risk Assessment</a>
+    </div>
+    <div class="pb-stats">
+      <div class="pb-stat">
+        <div class="pb-val">$50K</div>
+        <div class="pb-lbl">Per Violation Max</div>
+      </div>
+      <div class="pb-stat">
+        <div class="pb-val">72 hrs</div>
+        <div class="pb-lbl">Breach Report Window</div>
+      </div>
+      <div class="pb-stat">
+        <div class="pb-val">OCR</div>
+        <div class="pb-lbl">Audits All Practice Sizes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WHY US ── -->
+<section id="why-us">
+  <div class="why-grid">
+    <div class="why-img">
+      <p style="color:rgba(255,255,255,.5); font-size:.75rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:24px;">Typical Practice Compliance Readiness</p>
+      <div class="compliance-bar">
+        <div class="cb-label"><span>Privacy Safeguards</span><span style="color:#fff">92%</span></div>
+        <div class="cb-track"><div class="cb-fill" style="width:92%"></div></div>
+      </div>
+      <div class="compliance-bar">
+        <div class="cb-label"><span>Security Controls</span><span style="color:#fff">87%</span></div>
+        <div class="cb-track"><div class="cb-fill" style="width:87%; animation-delay:.2s"></div></div>
+      </div>
+      <div class="compliance-bar">
+        <div class="cb-label"><span>Staff Training Completion</span><span style="color:#fff">95%</span></div>
+        <div class="cb-track"><div class="cb-fill" style="width:95%; animation-delay:.4s"></div></div>
+      </div>
+      <div class="compliance-bar">
+        <div class="cb-label"><span>Documentation &amp; Policies</span><span style="color:#fff">89%</span></div>
+        <div class="cb-track"><div class="cb-fill" style="width:89%; animation-delay:.6s"></div></div>
+      </div>
+      <div class="compliance-bar" style="margin:0">
+        <div class="cb-label"><span>BAA Coverage</span><span style="color:#fff">100%</span></div>
+        <div class="cb-track"><div class="cb-fill" style="width:100%; animation-delay:.8s"></div></div>
+      </div>
+      <p style="color:rgba(255,255,255,.35); font-size:.73rem; margin-top:20px; text-align:center;">After working with Fifth Domain Tech Services</p>
+    </div>
+    <div>
+      <div class="section-tag">Why Fifth Domain</div>
+      <h2 style="text-align:left; margin-top: 10px;">Built for Small Practices, Not Enterprise Budgets</h2>
+      <p style="color: var(--gray-600); margin: 14px 0 36px; line-height:1.7;">Most HIPAA consultants are built for large hospital systems. We designed our services specifically for the realities of small and independent medical and dental practices.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="wp-num">1</div>
+          <div class="wp-text">
+            <h4>Practice-Specific Expertise</h4>
+            <p>We understand the day-to-day workflows of small practices — EHR systems, patient check-in, billing, and the vendors you actually use.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="wp-num">2</div>
+          <div class="wp-text">
+            <h4>Plain Language, No Jargon</h4>
+            <p>We translate HIPAA requirements into clear, actionable steps — no confusing legal language or overly technical reports you won't actually read.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="wp-num">3</div>
+          <div class="wp-text">
+            <h4>Ongoing Partnership, Not One-Time Fixes</h4>
+            <p>HIPAA compliance is continuous. We stay with you through policy updates, staff changes, and new technology — not just for the initial assessment.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="wp-num">4</div>
+          <div class="wp-text">
+            <h4>Affordable, Scalable Plans</h4>
+            <p>Our pricing is designed for small practice budgets. Whether you're a solo dentist or a 10-provider group, we have a plan that fits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="process-bg" id="process">
+  <div class="section-header">
+    <div class="section-tag">Our Process</div>
+    <h2>From Assessment to Compliance in 4 Steps</h2>
+    <p>We make HIPAA compliance straightforward. Here's exactly what working with us looks like.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Free Discovery Call</h4>
+      <p>We learn about your practice, your current systems, and your biggest compliance concerns — no commitment required.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Risk Assessment</h4>
+      <p>We conduct a thorough HIPAA Security Risk Assessment, identifying gaps in your current safeguards and documentation.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Remediation Plan</h4>
+      <p>We deliver a prioritized, plain-language action plan and work with your team to implement policies, training, and controls.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Ongoing Support</h4>
+      <p>Compliance doesn't stop at implementation. We provide ongoing monitoring, updates, and support to keep you audit-ready.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <div class="section-tag">Contact Us</div>
+      <h2 style="text-align:left; margin-top:10px;">Let's Talk About Your Practice's Compliance</h2>
+      <p>Schedule a free, no-obligation consultation with one of our HIPAA compliance specialists. We'll help you understand where you stand and what you need to do next.</p>
+      <div class="contact-item">
+        <div class="ci-icon">📧</div>
+        <div class="ci-text">
+          <h5>Email Us</h5>
+          <p>info@fifthdomaintech.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div class="ci-text">
+          <h5>Call Us</h5>
+          <p>(555) 000-0000</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div class="ci-text">
+          <h5>Response Time</h5>
+          <p>Within 1 business day</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🔒</div>
+        <div class="ci-text">
+          <h5>Confidential</h5>
+          <p>All consultations are private and protected</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Get Your Free Compliance Assessment</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Practice Name</label>
+        <input type="text" placeholder="Smith Family Dental" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="jane@yourpractice.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(555) 000-0000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Practice Type</label>
+        <select>
+          <option value="">Select practice type...</option>
+          <option>Dental Practice</option>
+          <option>Family Medicine</option>
+          <option>Pediatrics</option>
+          <option>Mental Health / Therapy</option>
+          <option>Optometry</option>
+          <option>Specialty Practice</option>
+          <option>Other Medical Practice</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>What's your biggest compliance concern?</label>
+        <textarea placeholder="E.g., We're not sure if our EHR vendor has a signed BAA, or if our staff training is up to date..."></textarea>
+      </div>
+      <button class="form-submit">Request My Free Assessment →</button>
+      <p class="form-note">🔒 Your information is confidential and never shared with third parties.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-brand" style="text-decoration:none;">
+        <div class="nav-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span class="nav-name">Fifth Domain <span>Tech Services</span></span>
+      </a>
+      <p>Helping small medical and dental practices achieve and maintain HIPAA compliance with practical, affordable consulting services.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Cyber Security</h5>
+      <a href="#cyber">Incident Response</a>
+      <a href="#cyber">Vulnerability Management</a>
+      <a href="#cyber">Cyber Projects</a>
+      <h5 style="margin-top:18px;">Compliance</h5>
+      <a href="#compliance">HealthSec — HIPAA</a>
+      <a href="#compliance">Risk Assessments</a>
+      <a href="#compliance">Policies &amp; Training</a>
+    </div>
+    <div class="footer-col">
+      <h5>Practice Types</h5>
+      <a href="#contact">Dental Practices</a>
+      <a href="#contact">Family Medicine</a>
+      <a href="#contact">Mental Health</a>
+      <a href="#contact">Pediatrics</a>
+      <a href="#contact">Optometry</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#why-us">About Us</a>
+      <a href="#process">Our Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fifth Domain Tech Services. All rights reserved.</p>
+    <div class="footer-badges">
+      <span class="fbadge">HIPAA Compliant</span>
+      <span class="fbadge">Confidential</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(id, btn) {
+    // hide all panels, deactivate all tabs
+    document.querySelectorAll('.svc-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.svc-tab').forEach(t => t.classList.remove('active'));
+    // show selected
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Handle dropdown nav links that switch tabs
+  document.querySelectorAll('.dropdown-item[href="#cyber"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const cyberBtn = document.querySelector('.svc-tab');
+      switchTab('cyber', cyberBtn);
+    });
+  });
+  document.querySelectorAll('.dropdown-item[href="#compliance"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const compBtn = document.querySelectorAll('.svc-tab')[1];
+      switchTab('compliance', compBtn);
+    });
+  });
+</script>
+</body>
+</html>
