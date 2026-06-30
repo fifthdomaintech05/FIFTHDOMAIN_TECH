@@ -67,20 +67,28 @@
     .nav-dropdown { position: relative; }
     .nav-dropdown > a {
       display: flex; align-items: center; gap: 5px; cursor: pointer;
+      padding-bottom: 6px; margin-bottom: -6px; /* extends hover area downward */
     }
     .nav-dropdown > a::after { content: '▾'; font-size: .65rem; opacity: .6; transition: transform .2s; }
     .nav-dropdown:hover > a::after { transform: rotate(-180deg); }
     .dropdown-menu {
-      position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+      position: absolute; top: 100%; left: 50%;
+      transform: translateX(-50%) translateY(-6px);
       background: var(--navy); border: 1px solid rgba(255,255,255,.10);
-      border-radius: 16px; padding: 8px; min-width: 540px;
+      border-radius: 16px; min-width: 540px;
       box-shadow: 0 20px 60px rgba(0,0,0,.4);
-      opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(-8px);
+      opacity: 0; pointer-events: none;
       transition: opacity .2s, transform .2s;
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      /* padding-top bridges the gap so mouse doesn't lose hover */
+      padding: 14px 8px 8px;
     }
     .nav-dropdown:hover .dropdown-menu {
       opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0);
+    }
+    /* visual card starts below the bridging padding */
+    .dropdown-menu::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 14px;
     }
     .dropdown-col {
       background: rgba(255,255,255,.04); border-radius: 10px;
@@ -994,15 +1002,4 @@
   document.querySelectorAll('.dropdown-item[href="#cyber"]').forEach(a => {
     a.addEventListener('click', () => {
       const cyberBtn = document.querySelector('.svc-tab');
-      switchTab('cyber', cyberBtn);
-    });
-  });
-  document.querySelectorAll('.dropdown-item[href="#compliance"]').forEach(a => {
-    a.addEventListener('click', () => {
-      const compBtn = document.querySelectorAll('.svc-tab')[1];
-      switchTab('compliance', compBtn);
-    });
-  });
-</script>
-</body>
-</html>
+      switchTab
